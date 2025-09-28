@@ -1,3 +1,76 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "spaghetti-bolognese",
+      "description": "A classic Italian dish with a rich meat sauce.",
+      "imageUrl": "https://images.unsplash.com/photo-1706051555972-579324abeb9c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwYXN0YSUyMGZvb2R8ZW58MHx8fHwxNzU4OTk1Mzk0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pasta food"
+    },
+    {
+      "id": "vegetarian-chili",
+      "description": "A hearty and flavorful chili packed with beans and vegetables.",
+      "imageUrl": "https://images.unsplash.com/photo-1722239312531-486bbfd50f18?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjaGlsaSUyMHNvdXB8ZW58MHx8fHwxNzU5MDU0ODk3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chili soup"
+    },
+    {
+      "id": "chocolate-avocado-mousse",
+      "description": "A surprisingly delicious and healthy dessert.",
+      "imageUrl": "https://images.unsplash.com/photo-1709195902163-7eee13e78970?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjaG9jb2xhdGUlMjBkZXNzZXJ0fGVufDB8fHx8MTc1ODk3MTc0N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chocolate dessert"
+    },
+    {
+      "id": "pancakes",
+      "description": "Fluffy pancakes for a perfect breakfast.",
+      "imageUrl": "https://images.unsplash.com/photo-1610898763980-367f03bd7edc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwYW5jYWtlcyUyMGJyZWFrZmFzdHxlbnwwfHx8fDE3NTkwMjkyNzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pancakes breakfast"
+    },
+    {
+      "id": "chicken-stir-fry",
+      "description": "A quick and easy weeknight dinner.",
+      "imageUrl": "https://images.unsplash.com/photo-1758979690131-11e2aa0b142b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdGlyLWZyeSUyMGFzaWFufGVufDB8fHx8MTc1OTA1NDg5N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "stir-fry asian"
+    },
+    {
+      "id": "quinoa-salad",
+      "description": "A refreshing and healthy salad with quinoa and vegetables.",
+      "imageUrl": "https://images.unsplash.com/photo-1712746784862-5dc20a1206e7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzYWxhZCUyMGhlYWx0aHl8ZW58MHx8fHwxNzU5MDIxMTM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "salad healthy"
+    },
+    {
+      "id": "blueberry-muffins",
+      "description": "Classic muffins bursting with blueberries.",
+      "imageUrl": "https://images.unsplash.com/photo-1634391036491-1ff328919d33?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtdWZmaW5zJTIwYmFraW5nfGVufDB8fHx8MTc1OTA1NDg5N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "muffins baking"
+    },
+    {
+      "id": "lemon-herb-roast-chicken",
+      "description": "A juicy and flavorful roast chicken.",
+      "imageUrl": "https://images.unsplash.com/photo-1650855543755-f300cd0dff3c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxyb2FzdCUyMGNoaWNrZW58ZW58MHx8fHwxNzU4OTY4MDMxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "roast chicken"
+    },
+    {
+      "id": "classic-cheeseburger",
+      "description": "The all-american classic cheeseburger.",
+      "imageUrl": "https://images.unsplash.com/photo-1694849217883-e642cf5ff247?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxidXJnZXIlMjBmYXN0LWZvb2R8ZW58MHx8fHwxNzU5MDU0ODk3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "burger fast-food"
+    },
+    {
+      "id": "caprese-salad",
+      "description": "A simple Italian salad, made of sliced fresh mozzarella, tomatoes, and sweet basil.",
+      "imageUrl": "https://images.unsplash.com/photo-1700481960088-579e53645d7f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzYWxhZCUyMGl0YWxpYW58ZW58MHx8fHwxNzU5MDU0ODk3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "salad italian"
+    },
+    {
+      "id": "shakshuka",
+      "description": "A Maghrebi dish of eggs poached in a sauce of tomatoes, olive oil, peppers, onion and garlic, commonly spiced with cumin, paprika and cayenne pepper.",
+      "imageUrl": "https://images.unsplash.com/photo-1616902685816-fbe1aeb3ea79?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxlZ2dzJTIwYnJlYWtmYXN0fGVufDB8fHx8MTc1ODk2Mjk2N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "eggs breakfast"
+    },
+    {
+      "id": "tacos-al-pastor",
+      "description": "A taco made with spit-grilled pork.",
+      "imageUrl": "https://images.unsplash.com/photo-1749847259651-22276f9b3e54?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8dGFjb3MlMjBtZXhpY2FufGVufDB8fHx8MTc1OTAwMjkxOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tacos mexican"
+    }
+  ]
 }
