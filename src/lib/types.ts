@@ -1,5 +1,3 @@
-import type { ImagePlaceholder } from './placeholder-images';
-
 export interface Recipe {
   id: number;
   title: string;

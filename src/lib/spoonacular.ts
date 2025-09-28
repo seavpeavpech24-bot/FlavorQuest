@@ -38,12 +38,14 @@ interface SpoonacularRecipeInfo extends SpoonacularRecipeSearchResult {
     readyInMinutes: number;
     summary: string;
     dishTypes: string[];
-    // There are many more fields, but we'll keep it simple
+    extendedIngredients: { original: string, amount: number, unit: string, name: string }[];
+    analyzedInstructions: { name: string, steps: { number: number, step: string }[] }[];
 }
 
 // Mapper function
 function mapToRecipe(spoonacularRecipe: SpoonacularRecipeSearchResult | SpoonacularRecipeInfo): Recipe {
-  return {
+  
+  const recipe: Recipe = {
     id: spoonacularRecipe.id,
     title: spoonacularRecipe.title,
     image: spoonacularRecipe.image,
@@ -53,6 +55,23 @@ function mapToRecipe(spoonacularRecipe: SpoonacularRecipeSearchResult | Spoonacu
     readyInMinutes: 'readyInMinutes' in spoonacularRecipe ? spoonacularRecipe.readyInMinutes : undefined,
     summary: 'summary' in spoonacularRecipe ? spoonacularRecipe.summary : undefined,
   };
+
+  if ('extendedIngredients' in spoonacularRecipe) {
+    recipe.ingredients = spoonacularRecipe.extendedIngredients.map(ing => ({
+        name: ing.name,
+        amount: `${ing.amount} ${ing.unit}`.trim()
+    }));
+  }
+
+  if ('analyzedInstructions' in spoonacularRecipe && spoonacularRecipe.analyzedInstructions.length > 0) {
+      recipe.instructions = spoonacularRecipe.analyzedInstructions[0].steps.map(s => s.step);
+  } else if ('instructions' in spoonacularRecipe && typeof spoonacularRecipe.instructions === 'string' && spoonacularRecipe.instructions.length > 0) {
+      // Basic fallback if analyzed instructions are not available
+      recipe.instructions = spoonacularRecipe.instructions.split('\n').filter(s => s.trim().length > 0);
+  }
+
+
+  return recipe;
 }
 
 
@@ -73,6 +92,7 @@ export async function searchRecipes(query: string, type?: string, number: number
 export async function getRandomRecipes(number: number = 20): Promise<Recipe[]> {
     const data = await fetchSpoonacular<{ recipes: SpoonacularRecipeInfo[] }>('/recipes/random', {
         number: number.toString(),
+        tags: 'vegetarian'
     });
     return data.recipes.map(mapToRecipe);
 }
