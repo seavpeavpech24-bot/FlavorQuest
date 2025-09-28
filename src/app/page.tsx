@@ -3,7 +3,16 @@ import RecipeList from '@/components/recipe-list';
 import SearchBar from '@/components/search-bar';
 import CategoryFilter from '@/components/category-filter';
 import { RecipeCardSkeleton } from '@/components/skeletons';
-import { recipes } from '@/lib/recipes-data';
+import { recipes as localRecipes } from '@/lib/recipes-data';
+import { searchRecipes, getRandomRecipes } from '@/lib/spoonacular';
+import type { Recipe } from '@/lib/types';
+
+const SPOONACULAR_CATEGORIES = [
+  'All', 'main course', 'side dish', 'dessert', 'appetizer', 'salad', 
+  'bread', 'breakfast', 'soup', 'beverage', 'sauce', 'marinade', 
+  'fingerfood', 'snack', 'drink'
+];
+
 
 export default function HomePage({
   searchParams,
@@ -15,8 +24,6 @@ export default function HomePage({
 }) {
   const query = searchParams?.query || '';
   const category = searchParams?.category || '';
-
-  const categories = ['All', ...new Set(recipes.map((recipe) => recipe.category))];
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -33,7 +40,7 @@ export default function HomePage({
         <SearchBar placeholder="Search by ingredient or recipe name..." />
       </div>
       <div className="mb-12">
-        <CategoryFilter categories={categories} />
+        <CategoryFilter categories={SPOONACULAR_CATEGORIES} />
       </div>
       
       <Suspense key={query + category} fallback={<RecipeGridSkeleton />}>
@@ -44,22 +51,23 @@ export default function HomePage({
 }
 
 async function FilteredRecipeList({ query, category }: { query: string, category: string }) {
-  // In a real app, filtering would happen in an API call.
-  // We simulate network delay.
-  await new Promise(resolve => setTimeout(resolve, 300));
-  
-  const lowercasedQuery = query.toLowerCase();
-  
-  const filteredRecipes = recipes.filter(recipe => {
-    const matchesCategory = !category || category === 'All' || recipe.category === category;
-    const matchesQuery = !query || 
-      recipe.title.toLowerCase().includes(lowercasedQuery) ||
-      recipe.ingredients.some(ing => ing.name.toLowerCase().includes(lowercasedQuery));
-    
-    return matchesCategory && matchesQuery;
-  });
+  let recipes: Recipe[] = [];
 
-  return <RecipeList recipes={filteredRecipes} />;
+  try {
+    if (query) {
+      recipes = await searchRecipes(query, category !== 'All' ? category : undefined);
+    } else if (category && category !== 'All') {
+       recipes = await searchRecipes('', category);
+    } 
+    else {
+      recipes = await getRandomRecipes();
+    }
+  } catch (error) {
+    console.error("Failed to fetch recipes from Spoonacular:", error);
+    // Optionally render an error message to the user
+  }
+
+  return <RecipeList recipes={recipes} />;
 }
 
 
